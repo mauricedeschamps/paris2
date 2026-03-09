@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121212">
+  <meta name="description" content="Découvrez Paris avec ce guide interactif et élégant.">
+  <title>Paris Visite</title>
+  <!-- マニフェスト（アイコンはSVGデータURI） -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Paris%20Visite%22%2C%22short_name%22%3A%22Paris%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23121212%22%2C%22theme_color%22%3A%22%23121212%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23121212'/%3E%3Cpath d='M50 20 L55 35 L60 35 L55 45 L60 55 L50 70 L40 55 L45 45 L40 35 L45 35 Z' fill='%23bb86fc'/%3E%3Ccircle cx='50' cy='25' r='5' fill='%23bb86fc'/%3E%3C/svg%3E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image/svg+xml%22%7D%2C%7B%22src%22%3A%22data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23121212'/%3E%3Cpath d='M50 20 L55 35 L60 35 L55 45 L60 55 L50 70 L40 55 L45 45 L40 35 L45 35 Z' fill='%23bb86fc'/%3E%3Ccircle cx='50' cy='25' r='5' fill='%23bb86fc'/%3E%3C/svg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image/svg+xml%22%7D%5D%7D">
+  <!-- フォールバックアイコン -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23121212'/%3E%3Cpath d='M50 20 L55 35 L60 35 L55 45 L60 55 L50 70 L40 55 L45 45 L40 35 L45 35 Z' fill='%23bb86fc'/%3E%3Ccircle cx='50' cy='25' r='5' fill='%23bb86fc'/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23121212'/%3E%3Cpath d='M50 20 L55 35 L60 35 L55 45 L60 55 L50 70 L40 55 L45 45 L40 35 L45 35 Z' fill='%23bb86fc'/%3E%3Ccircle cx='50' cy='25' r='5' fill='%23bb86fc'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg-primary: #121212;
+      --bg-secondary: #1e1e1e;
+      --text-primary: #e0e0e0;
+      --text-secondary: #a0a0a0;
+      --accent-color: #bb86fc;
+      --card-bg: #242424;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      --bg-secondary-rgb: 30, 30, 30;
+    }
+
+    .light-mode {
+      --bg-primary: #f5f5f7;
+      --bg-secondary: #ffffff;
+      --text-primary: #333333;
+      --text-secondary: #666666;
+      --accent-color: #6200ee;
+      --card-bg: #ffffff;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      --bg-secondary-rgb: 255, 255, 255;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s, color 0.3s;
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-top: 80px;
+    }
+
+    header {
+      background-color: rgba(var(--bg-secondary-rgb), 0.8);
+      backdrop-filter: blur(10px);
+      padding: 1rem 1.5rem;
+      box-shadow: var(--shadow);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--accent-color);
+    }
+
+    .controls {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn {
+      background: var(--accent-color);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 300px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin: 0 0 10px 0;
+      background: linear-gradient(45deg, #bb86fc, #03dac6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0;
+    }
+
+    .attractions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      margin-bottom: 15px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .read-more {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content {
+      background: var(--bg-secondary);
+      width: 90%;
+      max-width: 800px;
+      max-height: 90vh;
+      border-radius: 20px;
+      overflow: hidden;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-header {
+      padding: 20px;
+      background: var(--accent-color);
+      color: white;
+    }
+
+    .modal-body {
+      padding: 30px;
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    footer {
+      background: var(--bg-secondary);
+      text-align: center;
+      padding: 2.5rem;
+      margin-top: 3rem;
+      box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-link {
+      color: var(--accent-color);
+      text-decoration: none;
+      display: block;
+      margin-top: 5px;
+    }
+
+    .install-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent-color);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 500;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .attractions-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .install-btn {
+        bottom: 10px;
+        right: 10px;
+        padding: 10px 16px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button id="installButton" class="install-btn">📲 Installer l'app</button>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">Paris Visite</div>
+      <div class="controls">
+        <button id="themeToggle" class="btn">
+          <span>🌙</span> Dark Mode
+        </button>
+        <button id="languageToggle" class="btn btn-outline">
+          <span>🇫🇷</span> French
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 id="heroTitle">Découvrez Paris</h1>
+      <p id="heroDesc">Explorez les plus belles attractions de la Ville Lumière</p>
+    </section>
+
+    <div class="attractions-grid" id="attractionsContainer">
+      <!-- 観光地カードはJSで生成 -->
+    </div>
+  </main>
+
+  <div class="modal" id="attractionModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle"></h2>
+        <button class="close-btn" id="closeModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" class="modal-img" alt="Attraction">
+        <p id="modalDesc"></p>
+        <a id="officialLink" class="btn" target="_blank">Site Officiel</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Contactez-nous</p>
+    <a href="mailto:mementomorikatsu@gmail.com" class="contact-link">mementomorikatsu@gmail.com</a>
+  </footer>
+
+  <script>
+    // ---------- 観光地データ（英語/フランス語）----------
+    const attractions = {
+      en: [
+        { id: 1, name: "Eiffel Tower", description: "The iconic iron lattice tower on the Champ de Mars, named after engineer Gustave Eiffel. Standing at 330 meters tall, it's one of the most recognizable structures in the world and offers breathtaking views of Paris.", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/250px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg", link: "https://www.toureiffel.paris/en" },
+        { id: 2, name: "Louvre Museum", description: "The world's largest art museum and a historic monument. Home to the Mona Lisa, Venus de Milo, and over 35,000 works of art spanning from antiquity to the 21st century.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9Q4EzkuhPEb-e1Lr83hoXNaOkDnvG-5OZf8gwTRAhyTPgiSv-c1RvBK4&s=10", link: "https://www.louvre.fr/en" },
+        { id: 3, name: "Notre-Dame Cathedral", description: "Medieval Catholic cathedral on the Île de la Cité. Known for its French Gothic architecture, historic significance, and as the setting for Victor Hugo's novel.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSl24y2x9bKnN9OgNpf9gczpVwD8bS3It0TwA&s", link: "https://www.notredamedeparis.fr/en/" },
+        { id: 4, name: "Montmartre & Sacré-Cœur", description: "Historic artistic neighborhood crowned by the stunning white-domed Basilica of the Sacred Heart. Offers panoramic views of Paris and retains its village-like charm.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQB9eJ0EnhMbZCCMBglAD0ecB88SF696TPX36XwsgyoQQishDeL0GzumO4&s=10", link: "https://www.sacre-coeur-montmartre.com/english/" },
+        { id: 5, name: "Musée d'Orsay", description: "Housed in a former railway station, this museum contains French art from 1848 to 1914, including the largest collection of impressionist and post-impressionist masterpieces.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXJ3lATxURK0ezyyp2Og-L7cg0XMwcg4L-lo0fEUWNbXk6Dw4wYhdUz2Eb&s=10", link: "https://www.musee-orsay.fr/en" },
+        { id: 6, name: "Champs-Élysées", description: "Famous avenue stretching 1.9 km from Place de la Concorde to Arc de Triomphe. Lined with cafes, luxury shops, theaters, and the annual finish line of the Tour de France.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSezjIIpCjGA0-l5O3XYyxxnWSL-0EJ7JLUFJ-3tta7p01rQlN5RlFzOao&s=10", link: "https://www.champselysees-paris.com/" },
+        { id: 7, name: "Palace of Versailles", description: "Former royal residence built by Louis XIV, featuring the Hall of Mirrors, extensive gardens, and the Grand Trianon. A UNESCO World Heritage site located just outside Paris.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNqsPjM_CPBsKDioJrAADJi-sWkeCwmlmgLVyjoXxcaMcoh0nOAV5zzlo7&s=10", link: "https://en.chateauversailles.fr/" },
+        { id: 8, name: "Sainte-Chapelle", description: "Gothic chapel on the Île de la Cité, renowned for its stunning stained glass windows that depict 1,113 biblical scenes in vibrant colors.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm0KL3R4q8qZYb3MeCKFSUjxqhrH2618jwOnbJVy2BnJpdiJKqw2uW0tSp&s=10", link: "https://www.sainte-chapelle.fr/en/" },
+        { id: 9, name: "Luxembourg Gardens", description: "60-acre park created in 1612 featuring tree-lined promenades, tennis courts, flowerbeds, model sailboats on the Grand Bassin, and the Luxembourg Palace.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeq3e_QgPdeFZd3w-KqdEo0YJ8wpVERnDSUkYSe04xuM1tFNQWZeYvoow&s=10", link: "https://en.parisinfo.com/paris-museum-monument/71371/Jardin-du-Luxembourg" },
+        { id: 10, name: "Moulin Rouge", description: "World-famous cabaret known as the birthplace of the modern form of can-can dance. Established in 1889 with its iconic red windmill on its roof.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5jgeoKzUiNfrooK1MO4uC_Gd8aL1zGhzWv2SSsuCpIpdUCZZQUxt1QoU&s=10", link: "https://www.moulinrouge.fr/" },
+        { id: 11, name: "Père Lachaise Cemetery", description: "Largest cemetery in Paris and one of the world's most visited, with graves of Jim Morrison, Oscar Wilde, Édith Piaf, and many other notable figures.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR39d_wrAtU5p2NahrOcTEZLezBj7s3EukepR19eu6cFQWbZwpP61I_sXU&s=10", link: "https://www.pere-lachaise.com/" },
+        { id: 12, name: "Seine River Cruise", description: "Experience Paris from the water with a cruise along the Seine River, passing by major landmarks beautifully illuminated at night.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREOB0kVDBUmPIPTqlTvfDaBMJWLe7SjC32iOUX1MjefNcBNE0ii3XinY59&s=10", link: "https://www.bateauxparisiens.com/en.html" }
+      ],
+      fr: [
+        { id: 1, name: "Tour Eiffel", description: "L'emblématique tour en treillis de fer sur le Champ de Mars, nommée d'après l'ingénieur Gustave Eiffel. Culminant à 330 mètres, c'est l'une des structures les plus reconnaissables au monde et offre une vue imprenable sur Paris.", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/250px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg", link: "https://www.toureiffel.paris/fr" },
+        { id: 2, name: "Musée du Louvre", description: "Le plus grand musée d'art du monde et un monument historique. Abritant la Joconde, la Vénus de Milo et plus de 35 000 œuvres d'art de l'Antiquité au XXIe siècle.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9Q4EzkuhPEb-e1Lr83hoXNaOkDnvG-5OZf8gwTRAhyTPgiSv-c1RvBK4&s=10", link: "https://www.louvre.fr/fr" },
+        { id: 3, name: "Cathédrale Notre-Dame", description: "Cathédrale catholique médiévale située sur l'Île de la Cité. Connue pour son architecture gothique française, son importance historique et comme cadre du roman de Victor Hugo.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSl24y2x9bKnN9OgNpf9gczpVwD8bS3It0TwA&s", link: "https://www.notredamedeparis.fr/" },
+        { id: 4, name: "Montmartre & Sacré-Cœur", description: "Quartier artistique historique dominé par la magnifique basilique du Sacré-Cœur à dôme blanc. Offre une vue panoramique sur Paris et conserve son charme villageois.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQB9eJ0EnhMbZCCMBglAD0ecB88SF696TPX36XwsgyoQQishDeL0GzumO4&s=10", link: "https://www.sacre-coeur-montmartre.com/" },
+        { id: 5, name: "Musée d'Orsay", description: "Installé dans une ancienne gare ferroviaire, ce musée contient l'art français de 1848 à 1914, dont la plus grande collection de chefs-d'œuvre impressionnistes et post-impressionnistes.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXJ3lATxURK0ezyyp2Og-L7cg0XMwcg4L-lo0fEUWNbXk6Dw4wYhdUz2Eb&s=10", link: "https://www.musee-orsay.fr/fr" },
+        { id: 6, name: "Champs-Élysées", description: "Avenue célèbre s'étendant sur 1,9 km de la Place de la Concorde à l'Arc de Triomphe. Bordée de cafés, boutiques de luxe, théâtres et ligne d'arrivée annuelle du Tour de France.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSezjIIpCjGA0-l5O3XYyxxnWSL-0EJ7JLUFJ-3tta7p01rQlN5RlFzOao&s=10", link: "https://www.champselysees-paris.com/" },
+        { id: 7, name: "Château de Versailles", description: "Ancienne résidence royale construite par Louis XIV, avec la Galerie des Glaces, les jardins extensifs et le Grand Trianon. Site classé au patrimoine mondial de l'UNESCO situé près de Paris.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNqsPjM_CPBsKDioJrAADJi-sWkeCwmlmgLVyjoXxcaMcoh0nOAV5zzlo7&s=10", link: "https://www.chateauversailles.fr/" },
+        { id: 8, name: "Sainte-Chapelle", description: "Chapelle gothique sur l'Île de la Cité, réputée pour ses magnifiques vitraux représentant 1113 scènes bibliques aux couleurs vibrantes.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm0KL3R4q8qZYb3MeCKFSUjxqhrH2618jwOnbJVy2BnJpdiJKqw2uW0tSp&s=10", link: "https://www.sainte-chapelle.fr/fr/" },
+        { id: 9, name: "Jardin du Luxembourg", description: "Parc de 24 hectares créé en 1612 avec des promenades ombragées, des courts de tennis, des parterres de fleurs, des voiliers modèles sur le Grand Bassin et le Palais du Luxembourg.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeq3e_QgPdeFZd3w-KqdEo0YJ8wpVERnDSUkYSe04xuM1tFNQWZeYvoow&s=10", link: "https://www.senat.fr/visite/jardin/index.html" },
+        { id: 10, name: "Moulin Rouge", description: "Célèbre cabaret mondialement connu comme le berceau du cancan moderne. Établi en 1889 avec son emblématique moulin à vent rouge sur son toit.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5jgeoKzUiNfrooK1MO4uC_Gd8aL1zGhzWv2SSsuCpIpdUCZZQUxt1QoU&s=10", link: "https://www.moulinrouge.fr/" },
+        { id: 11, name: "Cimetière du Père-Lachaise", description: "Plus grand cimetière de Paris et l'un des plus visités au monde, avec les tombes de Jim Morrison, Oscar Wilde, Édith Piaf et de nombreuses autres personnalités notables.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR39d_wrAtU5p2NahrOcTEZLezBj7s3EukepR19eu6cFQWbZwpP61I_sXU&s=10", link: "https://www.pere-lachaise.com/" },
+        { id: 12, name: "Croisière sur la Seine", description: "Découvrez Paris depuis l'eau avec une croisière sur la Seine, passant devant les principaux monuments magnifiquement illuminés la nuit.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREOB0kVDBUmPIPTqlTvfDaBMJWLe7SjC32iOUX1MjefNcBNE0ii3XinY59&s=10", link: "https://www.bateauxparisiens.com/fr.html" }
+      ]
+    };
+
+    // DOM要素
+    const body = document.body;
+    const themeToggle = document.getElementById('themeToggle');
+    const languageToggle = document.getElementById('languageToggle');
+    const attractionsContainer = document.getElementById('attractionsContainer');
+    const modal = document.getElementById('attractionModal');
+    const closeModal = document.getElementById('closeModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalImg = document.getElementById('modalImg');
+    const modalDesc = document.getElementById('modalDesc');
+    const officialLink = document.getElementById('officialLink');
+    const heroTitle = document.getElementById('heroTitle');
+    const heroDesc = document.getElementById('heroDesc');
+    const installButton = document.getElementById('installButton');
+
+    // PWAインストール用変数
+    let deferredPrompt;
+
+    // 初期設定
+    let isDarkMode = true;
+    let currentLanguage = 'fr';
+
+    // 初期化処理
+    function initApp() {
+      renderAttractions();
+      setupEventListeners();
+      registerServiceWorker();
+    }
+
+    // イベントリスナー設定
+    function setupEventListeners() {
+      themeToggle.addEventListener('click', () => {
+        isDarkMode = !isDarkMode;
+        body.classList.toggle('light-mode', !isDarkMode);
+        themeToggle.innerHTML = isDarkMode ? '<span>🌙</span> Dark Mode' : '<span>☀️</span> Light Mode';
+      });
+
+      languageToggle.addEventListener('click', () => {
+        currentLanguage = currentLanguage === 'en' ? 'fr' : 'en';
+        updateLanguage();
+        languageToggle.innerHTML = currentLanguage === 'en' ? '<span>🇫🇷</span> French' : '<span>🇬🇧</span> English';
+      });
+
+      closeModal.addEventListener('click', () => {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.remove('active');
+          document.body.style.overflow = 'auto';
+        }
+      });
+
+      installButton.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          console.log(`User response: ${outcome}`);
+          deferredPrompt = null;
+          installButton.style.display = 'none';
+        }
+      });
+    }
+
+    // 言語更新
+    function updateLanguage() {
+      const heroTexts = {
+        en: { title: "Discover Paris", desc: "Explore the most beautiful attractions of the City of Light" },
+        fr: { title: "Découvrez Paris", desc: "Explorez les plus belles attractions de la Ville Lumière" }
+      };
+      
+      heroTitle.textContent = heroTexts[currentLanguage].title;
+      heroDesc.textContent = heroTexts[currentLanguage].desc;
+      
+      renderAttractions();
+    }
+
+    // 観光地レンダリング
+    function renderAttractions() {
+      attractionsContainer.innerHTML = '';
+      const attractionsList = attractions[currentLanguage];
+      
+      attractionsList.forEach(attraction => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${attraction.image}" alt="${attraction.name}" class="card-img" loading="lazy">
+          <div class="card-content">
+            <h3>${attraction.name}</h3>
+            <p>${attraction.description}</p>
+            <div class="read-more">${currentLanguage === 'en' ? 'Read more →' : 'Lire la suite →'}</div>
+          </div>
+        `;
+        card.addEventListener('click', () => openModal(attraction));
+        attractionsContainer.appendChild(card);
+      });
+    }
+
+    // モーダル表示
+    function openModal(attraction) {
+      modalTitle.textContent = attraction.name;
+      modalImg.src = attraction.image;
+      modalImg.alt = attraction.name;
+      modalDesc.textContent = attraction.description;
+      officialLink.href = attraction.link;
+      officialLink.textContent = currentLanguage === 'en' ? 'Official Website' : 'Site Officiel';
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Service Worker登録
+    function registerServiceWorker() {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js')
+          .then(registration => {
+            console.log('Service Worker registered:', registration);
+          })
+          .catch(error => {
+            console.log('Service Worker registration failed:', error);
+          });
+      }
+    }
+
+    // PWAインストールプロンプト
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installButton.style.display = 'block';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      console.log('PWA was installed');
+      installButton.style.display = 'none';
+      deferredPrompt = null;
+    });
+
+    // アプリ初期化
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
